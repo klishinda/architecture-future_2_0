@@ -1,0 +1,23 @@
+name,ring,quadrant,isNew,description
+MS SQL Server 2008,Hold,Platforms,FALSE,Старая неподдерживаемая технология. Хранит в себе бизнес-логику в виде хранимых процедур.
+Apache Camel ESB,Hold,Platforms,FALSE,Старая плохо масштабируемая технология. Заменяется на Kafka.
+PowerBuilder,Hold,Tools,FALSE,"Технология 1990-х, невозможно адекватно поддерживать и дорабатывать"
+Power BI,Hold,Tools,FALSE,Кастомные трансформации поверх DWH без документации. Усложняет миграцию данных
+Монолитная архитектура DWH,Hold,Techniques,FALSE,Единое хранилище для всех доменов без изоляции. Блокирует развитие и масштабирование.
+Apache Kafka,Adopt,Platforms,TRUE,Event streaming между доменами. Заменяет ESB для асинхронных потоков. Подключение новых партнёров и доменов - через неё
+Snowflake,Adopt,Platforms,TRUE,Облачное масштабируемое хранилище для корпоративных отчётов
+PostgreSQL,Adopt,Platforms,FALSE,"Операционная БД доменов, продолжаем использовать на доменных уровнях"
+Apache Airflow,Adopt,Tools,FALSE,Оркестратор пайплайнов данных. Управляет порядком и расписанием ELT-задач между доменами
+MLflow,Adopt,Tools,FALSE,"ИИ-диагностика, управление моделями домена ИИ"
+Data Mesh,Adopt,Techniques,TRUE,Каждый домен владеет своими данными и публикует их
+ELT,Adopt,Techniques,TRUE,Трансформации выполняются внутри хранилища. Снижает связанность.
+KeyCloak,Trial,Techniques,TRUE,"Ролевой доступ на уровне портала и API Gateway. Критично для мед. и фин. данных, для регуляторки и безопасности"
+Golang,Adopt,Languages & Frameworks,FALSE,"Используется в фин сервисах, выполняет свои задачи"
+Java,Adopt,Languages & Frameworks,FALSE,"Используется в фин сервисах, выполняет свои задачи"
+Python,Adopt,Languages & Frameworks,FALSE,"Используется во всех доменах, кроме финансов"
+React / Vue,Trial,Languages & Frameworks,TRUE,"Замена PowerBuilder для интерфейса операторов и корпоративного портала, решают все необходимые задачи"
+Apache Iceberg,Trial,Platforms,TRUE,Для Data Lakehouse. Хранение всех данных
+ClickHouse,Trial,Platforms,TRUE,Колоночная СУБД для данных с высокой скоростью аналитических запросов
+API Gateway (Kong),Trial,Platforms,TRUE,"Единая точка входа для доменных API: аутентификация, rate limiting, маршрутизация. Для корп портала и партнёрских интеграций"
+EDA,Assess,Techniques,TRUE,Использование Kafka для реакции на события без прямого вызова друг друга
+Qdrant,Assess,Platforms,TRUE,Для расширения возможностей ИИ-домена для предиктивной аналитики
